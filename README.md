@@ -58,7 +58,7 @@ Todo está en `supabase/`:
 1. Crear el proyecto en Supabase y copiar URL, clave anon y clave service_role a `.env.local`.
 2. En el SQL Editor, cambiar los correos de ejemplo del final de `schema.sql` y ejecutarlo
    entero (es idempotente).
-3. Storage → bucket `video` → subir el video como `worldteams-intro.mp4`.
+3. Storage → bucket `video` → subir el video como `worldteams-intro-v2.mp4`.
 4. Authentication → Providers → Google: cargar el Client ID y el secret de Google Cloud. En
    Google Cloud, la URI de redirección autorizada es `https://<proyecto>.supabase.co/auth/v1/callback`.
 5. Authentication → URL Configuration: Site URL = la URL de producción, y en Redirect URLs
@@ -135,10 +135,10 @@ El reproductor (`/video`) no deja adelantar ni cambiar la velocidad, pero eso es
   - el crédito nunca baja ni pasa la duración.
 
   Resultado medido en las pruebas: con latidos inventados cada 100 ms, 250 ms o 5 s, el video
-  no se completa antes de ~145 s (mirándolo de verdad, a los ~150 s). Saltar al final, acelerar o
+  no se completa antes de ~158 s (mirándolo de verdad, a los ~165 s). Saltar al final, acelerar o
   mandar latidos falsos no sirve.
-- **Duración fija en el servidor:** 152,853 s; no se usa la que informa el navegador. El video
-  cuenta como visto al **98 %** (≈ 149,8 s).
+- **Duración fija en el servidor:** 167,4 s; no se usa la que informa el navegador. El video
+  cuenta como visto al **98 %** (≈ 164,1 s).
 - El avance se guarda en `video_progress` con la función `record_heartbeat` (sólo service role);
   `first_heartbeat_at` es el inicio y `completed_at` marca el completado. Al volver, el reproductor retoma desde lo acreditado.
 - **Guardas:** `/detector` y `POST /api/analyze` llaman a `requireToolAccess()`: sesión válida +

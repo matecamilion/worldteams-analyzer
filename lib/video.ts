@@ -1,14 +1,14 @@
 // Reglas del video obligatorio. Puras (sin Supabase) para poder probarlas.
 
 /** Duración del video de inducción, fija del lado del servidor: no se confía en la del navegador. */
-export const VIDEO_DURATION_S = 152.853;
+export const VIDEO_DURATION_S = 167.400;
 /** Se considera visto al 98 %. */
 export const COMPLETE_RATIO = 0.98;
 export const COMPLETE_AT_S = VIDEO_DURATION_S * COMPLETE_RATIO;
 /** Cada cuánto manda el reproductor su posición. */
 export const HEARTBEAT_MS = 5_000;
 /** Archivo en el bucket público "video". */
-export const VIDEO_OBJECT = "worldteams-intro.mp4";
+export const VIDEO_OBJECT = "worldteams-intro-v2.mp4";
 
 /**
  * Reglas de acreditación. Las mismas están en la función SQL record_heartbeat

@@ -197,7 +197,7 @@ create policy analisis_leer_propias on public.analisis
   );
 
 -- 5) Bucket público del video ----------------------------------------------------------------
--- El archivo se sube a mano: Storage → video → worldteams-intro.mp4 (lib/video.ts → VIDEO_OBJECT).
+-- El archivo se sube a mano: Storage → video → worldteams-intro-v2.mp4 (lib/video.ts → VIDEO_OBJECT).
 insert into storage.buckets (id, name, public)
 values ('video', 'video', true)
 on conflict (id) do update set public = true;

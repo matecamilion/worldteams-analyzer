@@ -22,7 +22,7 @@ export default async function VideoPage() {
         <p className="mt-2 max-w-2xl text-gris">
           {state.completed
             ? "Ya lo viste completo. Podés volver a verlo cuando quieras."
-            : "Para usar el detector tenés que verlo completo (2 min 33 s). No se puede adelantar; si cambiás de pestaña se pausa. Tu avance se guarda solo: si salís, retomás donde quedaste."}
+            : "Para usar el detector tenés que verlo completo (2 min 47 s). No se puede adelantar; si cambiás de pestaña se pausa. Tu avance se guarda solo: si salís, retomás donde quedaste."}
         </p>
         <div className="mt-6">
           <VideoPlayer

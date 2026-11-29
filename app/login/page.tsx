@@ -51,7 +51,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <GoogleButton />
         </div>
         <p className="mt-6 text-sm text-gris">
-          Antes de usar la herramienta vas a ver un video de inducción de 2 minutos y medio, completo.
+          Antes de usar la herramienta vas a ver un video de inducción de casi 3 minutos, completo.
         </p>
       </div>
     </main>

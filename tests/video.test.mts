@@ -27,16 +27,16 @@ function simulate(gapMs: number, reportedAt: (t: number) => number, limitS = 400
   return { completedAt: Infinity, credited };
 }
 
-test("ataque: latidos inventados cada 100 ms no completan el video antes de ~145 s", () => {
+test("ataque: latidos inventados cada 100 ms no completan el video antes de ~158 s", () => {
   const { completedAt } = simulate(100, () => 10_000);
-  // Hacen falta 149,8 s (98 %). Con 2 % de tolerancia y 2 s de arranque, el mínimo posible es ~145 s.
-  assert.ok(completedAt >= 145, `se completó a los ${completedAt} s`);
-  assert.ok(completedAt < 160, `no debería tardar más que el video: ${completedAt} s`);
+  // Hacen falta 164,1 s (98 % de 167,4 s). Con 2 % de tolerancia y 2 s de arranque, el mínimo posible es ~158 s.
+  assert.ok(completedAt >= 158, `se completó a los ${completedAt} s`);
+  assert.ok(completedAt < 175, `no debería tardar más que el video: ${completedAt} s`);
 });
 
-test("ataque: latidos inventados cada 250 ms no completan el video antes de ~145 s", () => {
+test("ataque: latidos inventados cada 250 ms no completan el video antes de ~158 s", () => {
   const { completedAt } = simulate(250, () => 10_000);
-  assert.ok(completedAt >= 145, `se completó a los ${completedAt} s`);
+  assert.ok(completedAt >= 158, `se completó a los ${completedAt} s`);
 });
 
 test("un latido a menos de 4 s del último aceptado se ignora y avisa cuándo reenviarlo", () => {
@@ -46,9 +46,9 @@ test("un latido a menos de 4 s del último aceptado se ignora y avisa cuándo re
   assert.equal(!r.accepted && r.retryInMs, MIN_BEAT_INTERVAL_S * 1000 - 1_500);
 });
 
-test("ataque: latidos cada 5 s inventando la posición tampoco baja de ~145 s", () => {
+test("ataque: latidos cada 5 s inventando la posición tampoco baja de ~158 s", () => {
   const { completedAt } = simulate(5_000, () => 10_000);
-  assert.ok(completedAt >= 145, `se completó a los ${completedAt} s`);
+  assert.ok(completedAt >= 158, `se completó a los ${completedAt} s`);
 });
 
 test("tope total: nunca más que el tiempo real desde el primer latido × 1,02 + 2 s", () => {
@@ -84,9 +84,9 @@ test("reproducir a 2× no gana tiempo", () => {
 
 test("viendo a 1× con latidos cada 5 s se completa a tiempo y nunca pasa la duración", () => {
   const { completedAt, credited } = simulate(5_000, (t) => Math.min(t, VIDEO_DURATION_S));
-  assert.ok(completedAt <= 155, `debería completarse al terminar el video: ${completedAt} s`);
+  assert.ok(completedAt <= 170, `debería completarse al terminar el video: ${completedAt} s`);
   assert.ok(credited <= VIDEO_DURATION_S);
-  assert.ok(COMPLETE_AT_S > 149 && COMPLETE_AT_S < 150);
+  assert.ok(COMPLETE_AT_S > 164 && COMPLETE_AT_S < 165);
 });
 
 test("una pausa y reanudación rápida no pierde tiempo: el latido ignorado se reenvía", () => {

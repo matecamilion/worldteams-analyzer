@@ -62,3 +62,12 @@ export function evaluateBeat({ credited, firstBeatAt, lastBeatAt, now, reported 
 
 export const isComplete = (credited: number) => credited >= COMPLETE_AT_S;
 export const percent = (credited: number) => Math.min(100, Math.floor((credited / VIDEO_DURATION_S) * 100));
+
+/**
+ * URL pública del video en Supabase Storage. Saca las barras finales de la base
+ * (NEXT_PUBLIC_SUPABASE_URL puede venir con "/" al final y Supabase responde 400 a "//storage").
+ */
+export function videoUrl(supabaseUrl: string | undefined, object: string = VIDEO_OBJECT): string {
+  const base = (supabaseUrl ?? "").trim().replace(/\/+$/, "");
+  return `${base}/storage/v1/object/public/video/${object}`;
+}

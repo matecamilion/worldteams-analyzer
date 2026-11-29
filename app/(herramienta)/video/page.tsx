@@ -4,7 +4,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { VideoPlayer } from "@/components/video/VideoPlayer";
 import { deniedPath, requireAllowed } from "@/lib/guard";
 import { getVideoState } from "@/lib/progress";
-import { COMPLETE_AT_S, HEARTBEAT_MS, VIDEO_DURATION_S, VIDEO_OBJECT } from "@/lib/video";
+import { COMPLETE_AT_S, HEARTBEAT_MS, VIDEO_DURATION_S, videoUrl } from "@/lib/video";
 
 export const metadata: Metadata = { title: "Video de inducción · Revisor de planos" };
 
@@ -12,7 +12,7 @@ export default async function VideoPage() {
   const access = await requireAllowed();
   if (!access.ok) redirect(deniedPath(access));
   const state = await getVideoState(access.user.email);
-  const src = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/video/${VIDEO_OBJECT}`;
+  const src = videoUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
 
   return (
     <div className="flex min-h-dvh flex-col">

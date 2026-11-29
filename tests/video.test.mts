@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { COMPLETE_AT_S, evaluateBeat, isComplete, MIN_BEAT_INTERVAL_S, VIDEO_DURATION_S, type BeatInput } from "../lib/video";
+import { COMPLETE_AT_S, evaluateBeat, isComplete, MIN_BEAT_INTERVAL_S, VIDEO_DURATION_S, VIDEO_OBJECT, videoUrl, type BeatInput } from "../lib/video";
 
 const T0 = 1_000_000;
 const credit = (input: BeatInput) => evaluateBeat(input).credited;
@@ -105,4 +105,12 @@ test("una pausa y reanudación rápida no pierde tiempo: el latido ignorado se r
     }
   }
   assert.ok(Math.abs(credited - watched(19.1)) < 1e-6, String(credited));
+});
+
+test("videoUrl: misma URL con y sin barra final en NEXT_PUBLIC_SUPABASE_URL", () => {
+  const expected = `https://abc.supabase.co/storage/v1/object/public/video/${VIDEO_OBJECT}`;
+  assert.equal(videoUrl("https://abc.supabase.co"), expected);
+  assert.equal(videoUrl("https://abc.supabase.co/"), expected);
+  assert.equal(videoUrl("https://abc.supabase.co///"), expected);
+  assert.ok(!videoUrl("https://abc.supabase.co/").includes(".co//"));
 });

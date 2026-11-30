@@ -1,5 +1,48 @@
 # Revisor de planos — WorldTeams
 
+## Para quien evalúa
+
+**Qué es.** Una página web que revisa planos en PDF y marca los lugares donde dos textos quedaron
+encimados (por ejemplo, una cota que pisa el nombre de un ambiente). Cada aviso se ve sobre el
+plano; la persona decide si es un error real o una falsa alarma, y al final descarga un PDF con
+las marcas.
+
+**Dónde probarla:** <https://worldteams-analyzer.vercel.app>
+
+**Cómo probarla en 4 pasos**
+
+1. **Ingresar con Google**, con la cuenta que te habilitaron. Si la cuenta no está en la lista,
+   la página lo avisa y no deja pasar.
+2. **Ver el video de inducción** completo (2 min 47 s). No se puede adelantar; si salís, retomás
+   donde quedaste. Hasta terminarlo, el detector no se habilita.
+3. **Subir `planos-prueba.pdf`**: en el Detector, el botón **"Probar con el plano de ejemplo"** lo
+   carga directamente (también está en `samples/planos-prueba.pdf` de este repositorio). Tiene 6
+   páginas: 5 se leen al instante y la última, que es una imagen escaneada, tarda unos segundos
+   más.
+4. **Revisar y descargar el informe**: tocá cada aviso (o usá **"Revisar uno por uno"**) y
+   respondé **"Sí, es real"** o **"No, falsa alarma"**. También podés marcar a mano un error que
+   la herramienta no vio. Después elegí **"Informe completo"** (todo, con su estado) o
+   **"Informe revisado"** (sólo lo que confirmaste).
+
+**Qué muestra cada pantalla**
+
+| Pantalla | Qué ves |
+|---|---|
+| **Detector** | Subir un PDF, ver los avisos sobre cada página y en una lista, revisarlos y descargar los informes |
+| **Video** | El video de inducción y cuánto llevás visto |
+| **Avance** | Quiénes de la lista de habilitados ya vieron el video, quiénes están a mitad y quiénes no empezaron |
+| **Mi actividad** | Los PDFs que analizaste: nombre, fecha, páginas y cantidad de avisos. Sólo se guardan esos datos, nunca el plano |
+
+> **Aviso sobre el ingreso:** al entrar con Google, la ventana de Google dice que vas a continuar
+> a una dirección terminada en `supabase.co`, y no a la de la herramienta. Es normal: Supabase es
+> el servicio que gestiona el ingreso. No es un sitio ajeno.
+
+Las decisiones de diseño, los números medidos y los límites conocidos están resumidos en
+[`docs/decisiones-y-limites.md`](docs/decisiones-y-limites.md). El resto de este README es la
+documentación técnica.
+
+---
+
 Herramienta web para revisar planos en PDF: marca dónde hay **textos encimados** (choques),
 rótulos repetidos en el mismo lugar (duplicados) y textos que casi se tocan (cercanías). Cada
 hallazgo se ve sobre el plano y en una lista, y se puede descargar el PDF original con los
@@ -15,11 +58,19 @@ Los planos vectoriales se analizan con pdf.js y las páginas escaneadas con un m
 
 ## Correr en local
 
+Hace falta Node.js 20.9 o más nuevo (lo pide Next.js 16) y un proyecto de Supabase configurado
+como se explica en "Base de datos (Supabase)", más abajo. Para entrar en local, la lista de
+Redirect URLs de Supabase tiene que incluir `http://localhost:3000/auth/callback`, y tu correo
+tiene que estar en `allowed_emails`.
+
 ```bash
 npm install                  # copia también el worker de pdf.js a public/
 cp .env.example .env.local   # completar los valores (ver tabla)
-npm run dev
+npm run dev                  # abre en http://localhost:3000
 npm test                     # pruebas unitarias
+npm run lint                 # eslint
+npx tsc --noEmit             # tipos
+npm run build                # build de producción
 npm run eval                 # detector vectorial contra samples/expected.json (sin IA)
 npm run muestras             # los 4 PDFs de samples/ contra lo esperado (usa la IA, ver abajo)
 ```

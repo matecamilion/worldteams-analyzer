@@ -1,8 +1,9 @@
 # Revisor de planos — Decisiones y límites
 
-**Proyecto:** herramienta web para detectar textos encimados en planos PDF
-**Producción:** <https://worldteams-analyzer.vercel.app>
-**Fecha:** noviembre de 2026
+**Proyecto:** herramienta web para detectar textos encimados en planos PDF\
+**Producción:** <https://worldteams-analyzer.vercel.app>\
+**Autor:** Mateo\
+**Fecha de entrega:** 30/11/2026
 
 Los números de este documento salen del código, del README y de las corridas de `bench/`. Los
 detalles técnicos completos están en el [README](../README.md).

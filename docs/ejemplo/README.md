@@ -11,4 +11,5 @@ para verlos sin tener que usar la herramienta:
 Los dos son el plano original con una caja por aviso y una hoja de resumen al final. En ninguno
 aparecen las falsas alarmas.
 
-_Los archivos se agregan a mano: si todavía no están, falta copiarlos._
+En esta revisión se confirmaron 13 avisos y se marcaron 2 como falsa alarma; la hoja de resumen
+de cada PDF lo detalla.
